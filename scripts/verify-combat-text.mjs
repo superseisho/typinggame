@@ -13,9 +13,9 @@ if (process.env.SHORT_ANIMATION) await page.addInitScript(() => {
     document.head.append(style);
   });
 });
-async function fixture() {
+async function fixture(enemyCount=3) {
   await page.goto(url);
-  await page.evaluate(async base=>{
+  await page.evaluate(async ({base,enemyCount})=>{
     const React=(await import(base+'node_modules/.vite/deps/react.js')).default;
     const {createRoot}=(await import(base+'node_modules/.vite/deps/react-dom_client.js')).default;
     const {BattleStage}=await import(base+'src/components/BattleStage.tsx');
@@ -28,7 +28,7 @@ async function fixture() {
     const {handleCombatTyping}=await import(base+'src/game/combat/handleCombatTyping.ts');
     const {selectEnemyTarget}=await import(base+'src/game/combat/enemyTarget.ts');
     const {ENEMIES_BY_ID}=await import(base+'src/data/enemies.ts');
-    let state=startCombat(createCombatState(['enemy_guardian','enemy_guardian','crypt-warden']),0);
+    let state=startCombat(createCombatState(['enemy_guardian','enemy_guardian','crypt-warden'].slice(0,enemyCount)),0);
     state={...state,enemies:state.enemies.map(e=>({...e,currentHp:10000,actionRemainingMs:50000,actionDurationMs:50000}))};
     document.getElementById('root').style.display='none';
     const node=document.createElement('div');document.body.append(node);let root=createRoot(node);
@@ -60,7 +60,7 @@ async function fixture() {
       render();
     }};
     render();
-  },base);
+  },{base,enemyCount});
   await page.locator('.party-panel').waitFor();
 }
 try {
@@ -106,6 +106,18 @@ try {
     await page.locator('.floating-combat-text--dot').first().waitFor();
     assert.deepEqual(await page.locator('.floating-combat-text--dot').allTextContents(),['12','12']);
     console.log(JSON.stringify({width,height,overkill:120,lethal:-100,aoeHits:9,mageTargets:3,revives:3,healPulses:3,dot:[12,12],strictMode:true,historyReplay:false,input:true,targetClick:true}));
+  }
+  for (const width of [1366,700]) {
+    await page.setViewportSize({width,height:900});
+    for (const count of [1,2,3]) {
+      await fixture(count);
+      const positions=await page.locator('.enemy-unit').evaluateAll(nodes=>nodes.map(node=>{
+        const sprite=node.querySelector('.enemy-avatar').getBoundingClientRect();
+        const layer=node.querySelector('.floating-combat-text-layer').getBoundingClientRect();
+        return {spriteCenter:sprite.x+sprite.width/2,textCenter:layer.x+layer.width/2};
+      }));
+      assert(positions.every(p=>Math.abs(p.spriteCenter-p.textCenter)<1),`Sprite/text alignment: ${width}px, ${count} enemies`);
+    }
   }
   assert.deepEqual(errors,[]);
 } finally {await browser.close();}

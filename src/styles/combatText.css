@@ -1,5 +1,5 @@
 .floating-combat-text-layer { position: absolute; inset: 42px 8px auto; height: 110px; z-index: 21; pointer-events: none; overflow: hidden; }
-.enemy-unit .floating-combat-text-layer { top: 64px; left: 8px; right: auto; width: 38%; }
+.enemy-unit__visual > .floating-combat-text-layer { inset: 0; height: 112px; }
 .enemy-unit .floating-combat-text--instant-kill { font-size: 12px; }
 .floating-combat-text { position: absolute; top: var(--text-y); left: calc(50% + var(--text-x)); white-space: nowrap; pointer-events: none; font: 800 28px/1.1 'Roboto Mono', monospace; color: #f3bb61; text-shadow: -1px -1px 0 #09090c, 1px -1px 0 #09090c, -1px 1px 0 #09090c, 1px 1px 0 #09090c, 0 2px 5px #000; animation: combat-text-float var(--text-duration, 900ms) ease-out both; }
 .floating-combat-text--damage.floating-combat-text--ally { color: #ff827c; }

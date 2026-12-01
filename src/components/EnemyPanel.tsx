@@ -36,6 +36,7 @@ function EnemyMotionPortrait({
   const motion = usePortraitMotion(combat, 'enemy', enemyState.instanceId, enemyState.currentHp <= 0);
   return (
     <div className="enemy-unit__visual">
+      <FloatingCombatText key={`${combat.stats.startedAt}:${enemyState.instanceId}`} events={combat.events} targetId={enemyState.instanceId} targetType="enemy" />
       {targeted ? <span className="enemy-target-marker">▼ TARGET</span> : null}
       <PortraitMotionLayer className="enemy-unit__motion" motion={motion}>
         <div className={`enemy-avatar sprite--${enemy.sprite}`}>
@@ -89,7 +90,6 @@ export function EnemyPanel({ combat, floorLabel = 'COMBAT TRAINING', onSelectEne
                   if (document.activeElement instanceof HTMLButtonElement) document.activeElement.blur();
                 }} /> : null}
               <CombatFeedback events={combat.events} targetId={enemyState.instanceId} />
-              <FloatingCombatText key={`${combat.stats.startedAt}:${enemyState.instanceId}`} events={combat.events} targetId={enemyState.instanceId} targetType="enemy" />
               <EnemySkillFeedback events={combat.events} enemyId={enemyState.instanceId} />
               {knockedOut ? <span className="down-stamp">DEFEATED</span> : null}
               {specialLevel === 'max' ? <span className="special-warning">WARNING</span> : null}
