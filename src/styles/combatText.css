@@ -9,12 +9,11 @@
 .floating-combat-text--blocked { color: #b9dce5; font-size: 23px; }
 .floating-combat-text--instant-kill { color: #e39ae7; font-size: 15px; }
 @keyframes combat-text-float {
-  0% { opacity: 0; transform: translate(-50%, 30px) scale(.8); }
-  12% { opacity: 1; transform: translate(-50%, 25px) scale(1.12); }
-  30% { opacity: 1; transform: translate(-50%, 20px) scale(1); }
-  78% { opacity: 1; }
-  100% { opacity: 0; transform: translate(-50%, 0) scale(1); }
+  0% { transform: translate(-50%, 30px) scale(.8); }
+  12% { transform: translate(-50%, 25px) scale(1.12); }
+  30% { transform: translate(-50%, 20px) scale(1); }
+  100% { transform: translate(-50%, 0) scale(1); }
 }
 @media (max-width: 700px) { .floating-combat-text { font-size: 23px; } .floating-combat-text--dot { font-size: 20px; } .floating-combat-text--revive, .floating-combat-text--instant-kill { font-size: 14px; } }
 @media (prefers-reduced-motion: reduce) { .floating-combat-text { animation-name: combat-text-fade; } }
-@keyframes combat-text-fade { 0%, 100% { opacity: 0; transform: translateX(-50%); } 10%, 85% { opacity: 1; transform: translateX(-50%); } }
+@keyframes combat-text-fade { from, to { transform: translateX(-50%); } }

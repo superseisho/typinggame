@@ -6,6 +6,13 @@ const page=await browser.newPage();
 const url=process.env.APP_URL??'http://127.0.0.1:4174/typinggame/';
 const base=new URL('.',url).pathname;
 const errors=[];page.on('pageerror',e=>errors.push(e.message));
+if (process.env.SHORT_ANIMATION) await page.addInitScript(() => {
+  document.addEventListener('DOMContentLoaded', () => {
+    const style=document.createElement('style');
+    style.textContent='.floating-combat-text { animation-duration: .01ms !important; }';
+    document.head.append(style);
+  });
+});
 async function fixture() {
   await page.goto(url);
   await page.evaluate(async base=>{

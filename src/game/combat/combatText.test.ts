@@ -136,6 +136,8 @@ describe('bounded per-target presentation queue',()=>{
     expect(queue).toHaveLength(9);
     expect(queue.slice(0,3).map(i=>i.slot)).toEqual([0,1,2]);
     expect(queue.slice(3,6).every(i=>i.delayMs===900)).toBe(true);
+    expect(queue.slice(0,3).every(i=>i.startsAt===0 && i.expiresAt===900)).toBe(true);
+    expect(queue.slice(3,6).every(i=>i.startsAt===900 && i.expiresAt===1800)).toBe(true);
     const extended=enqueueCombatTexts(queue,[event(1),event(10)],100);
     expect(extended).toHaveLength(10);
     expect(extended[0].expiresAt).toBe(900);

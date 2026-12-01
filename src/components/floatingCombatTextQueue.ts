@@ -5,6 +5,7 @@ export interface FloatingTextItem {
   readonly event: CombatTextEvent;
   readonly slot: number;
   readonly delayMs: number;
+  readonly startsAt: number;
   readonly expiresAt: number;
 }
 /** Stable slots and independent lifetimes: a new hit never replaces or restarts an old one. */
@@ -18,7 +19,7 @@ export function enqueueCombatTexts(queue: readonly FloatingTextItem[], events: r
     const slot = ends.indexOf(Math.min(...ends));
     const delayMs = Math.max(0, ends[slot] - now);
     const expiresAt = now + delayMs + COMBAT_TEXT_CONFIG.durationMs;
-    next.push({ event, slot, delayMs, expiresAt });
+    next.push({ event, slot, delayMs, startsAt: now + delayMs, expiresAt });
     ends[slot] = expiresAt;
     known.add(event.id);
   }

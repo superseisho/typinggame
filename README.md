@@ -264,7 +264,9 @@ Global / Legendary拡張は `globalLegendary.test.ts` で倍率・HP増加・100
 
 通常Attack・Ability・Enemy ACTION/Special・AoE・各連撃・Burn・Buff由来Damage/Healは同じ表示経路です。Coverでは肩代わり先のInstanceへ表示します。既存の `CombatFeedback` はBuff/Debuff/Down通知を担当し、HP数値の二重表示を避けます。Portraitの回復発光・Down復帰も既存イベントを引き続き参照します。
 
-`FloatingCombatText.tsx` が対象ごとのキューを持ち、`floatingCombatTextQueue.ts` の設定で900ms・同時3枠・待機を含め最大48件を管理します。3連撃を縦にずらし、それ以上は表示側だけで待機させ、戦闘は遅延させません。各表示に独立した寿命を持ち、新しいHitで既存の数字を消しません。CSS Animation終了とタイマーのフォールバックで削除し、アンマウント時にTimerを解除。Strict Modeと再描画で二重表示せず、マウント時の過去履歴は再生しません。表示キューはReact内だけの一時データで、永続Saveに追加しません。
+`FloatingCombatText.tsx` が対象ごとのキューを持ち、`floatingCombatTextQueue.ts` の設定で900ms・同時3枠・待機を含め最大48件を管理します。3連撃を縦にずらし、それ以上は表示側だけで待機させ、戦闘は遅延させません。各表示の開始・終了はReactのタイマーで管理し、CSS Animation終了では削除しません。アニメーションの短縮・無効化でも数値の可視時間を維持し、新しいHitで既存の数字を消しません。アンマウント時にTimerを解除し、Strict Modeと再描画で二重表示せず、マウント時の過去履歴は再生しません。表示キューはReact内だけの一時データで、永続Saveに追加しません。
+
+`useCombatExitPresentation.ts` は通常Dungeonの勝利・敗北後も最終画面を900ms保持し、最後の一撃を表示してから報酬/結果UIへ切り替えます。Engineの勝敗・報酬確定・入力停止は従来のタイミングです。`SHORT_ANIMATION=1` の `verify-combat-text.mjs` で0.01ms Animation下でも3解像度のDamage/Heal/Revive表示を確認し、`verify-combat-text-exit.mjs` で通常Dungeonの最終撃破から報酬への遷移を検証します。
 
 `styles/combatText.css` は敵Damageを黄橙・被Damageを赤・Heal/Reviveを緑・DoTを橙にし、黒い縁取りと上昇/フェードを適用します。敵はSprite側、味方はPortrait上に相対配置し、ACTION/NEXT・Typing・HP Barと操作を保護します。全レイヤーはpointer-events:none、Reduced Motionにも対応しています。非戦闘のShop/Restへ新しい表示UIは追加していません。
 
