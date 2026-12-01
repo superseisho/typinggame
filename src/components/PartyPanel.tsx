@@ -3,6 +3,7 @@ import { getComboView, getNormalAttackHitCount } from '../game/combat/fighterCom
 import type { CharacterDefinition, CombatState } from '../types/game';
 import { CharacterStateArt } from './CharacterStateArt';
 import { CombatFeedback } from './CombatFeedback';
+import { FloatingCombatText } from './FloatingCombatText';
 import { ProgressBar } from './ProgressBar';
 import { StatusChips } from './StatusChips';
 
@@ -54,6 +55,7 @@ export function PartyPanel({ combat }: { readonly combat: CombatState }) {
               style={{ '--character-accent': character.accentColor } as React.CSSProperties}
             >
               <CombatFeedback events={combat.events} targetId={member.definitionId} />
+              <FloatingCombatText key={`${combat.stats.startedAt}:${member.definitionId}`} events={combat.events} targetId={member.definitionId} targetType="ally" />
 
               <div className="character-card__showcase">
                 <div className="character-name"><h3>{character.name}</h3><p>{character.roleLabel}</p></div>

@@ -389,7 +389,7 @@ function performEnemyAttack(state: CombatState, enemyIndex: number, now: number,
         nextState,
         'ally-damaged',
         `${enemyDefinition.name}の攻撃！ ${targetDefinition.name}は ${damage} ダメージ。`,
-        { actorId: actor.instanceId, targetId: target.definitionId, amount: target.currentHp - targetHp, targetHpAfter: targetHp },
+        { actorId: actor.instanceId, targetId: target.definitionId, amount: target.currentHp - targetHp, actualDamage: target.currentHp - targetHp, finalDamage: damage, targetHpAfter: targetHp },
       );
   if (guarded) {
     nextState = handleBuffTrigger(nextState, { type: 'guard', characterId: target.definitionId, attackerEnemyInstanceId: actor.instanceId });

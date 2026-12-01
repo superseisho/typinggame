@@ -256,6 +256,20 @@ Unbroken FocusはTyping Missを記録し、入力位置を維持したまま通�
 
 Global / Legendary拡張は `globalLegendary.test.ts` で倍率・HP増加・100 Streak・Protected Miss・独立Recharge・即死免疫・AoE・報酬・Shopを検証します。`scripts/verify-legendary-buffs.mjs` は通常Dungeonの固定Seedから実入力でLegendary報酬を取得し、次BattleでProtected MissとCharge切れの通常Missを確認します。Shopは資金付きデバッグ条件で実コンポーネントと購入/Reroll処理を使用。1920×1080 / 1536×864 / 1366×768で報酬・Typing UIを確認し、全605テストとビルドが成功しています。
 
+## Floating Combat Text
+
+既存Combat Eventへ `combatText` メタデータを追加し、`appendEvent()` の解決済みイベント境界で一度だけ生成します。型は `src/types/combatText.ts`、変換は `src/game/combat/combatTextEvents.ts`。ID/sequenceは既存の単調増加Event IDを共用し、最終対象ID・味方/敵・種類・発生源・数値を保持します。将来のDamage実装も既存のイベントを発行し、HP制限前の値を `finalDamage`、実HP減少を `actualDamage` に設定してください。
+
+ダメージ表示はDefense・Combo・Shield等を反映した `finalDamage` を使い、残りHPで切り詰めません。Enemyに120、味方に-100という表示です。HP更新・既存Eventの `amount` の意味・計算式は維持しています。Heal/Reviveは既存の実回復量のみを使い、0回復は表示せず、復活Pulseは `REVIVE +50`、次の通常Healは `+50` と別表示。敵のHealも同じ基盤を通ります。GUARD成功だけがBLOCK、Reaper成功はINSTANT KILLとなり、通常の0DamageをBLOCKへ誤変換しません。
+
+通常Attack・Ability・Enemy ACTION/Special・AoE・各連撃・Burn・Buff由来Damage/Healは同じ表示経路です。Coverでは肩代わり先のInstanceへ表示します。既存の `CombatFeedback` はBuff/Debuff/Down通知を担当し、HP数値の二重表示を避けます。Portraitの回復発光・Down復帰も既存イベントを引き続き参照します。
+
+`FloatingCombatText.tsx` が対象ごとのキューを持ち、`floatingCombatTextQueue.ts` の設定で900ms・同時3枠・待機を含め最大48件を管理します。3連撃を縦にずらし、それ以上は表示側だけで待機させ、戦闘は遅延させません。各表示に独立した寿命を持ち、新しいHitで既存の数字を消しません。CSS Animation終了とタイマーのフォールバックで削除し、アンマウント時にTimerを解除。Strict Modeと再描画で二重表示せず、マウント時の過去履歴は再生しません。表示キューはReact内だけの一時データで、永続Saveに追加しません。
+
+`styles/combatText.css` は敵Damageを黄橙・被Damageを赤・Heal/Reviveを緑・DoTを橙にし、黒い縁取りと上昇/フェードを適用します。敵はSprite側、味方はPortrait上に相対配置し、ACTION/NEXT・Typing・HP Barと操作を保護します。全レイヤーはpointer-events:none、Reduced Motionにも対応しています。非戦闘のShop/Restへ新しい表示UIは追加していません。
+
+検証: `combatText.test.ts` に15テスト追加、全768テスト・TypeScript/Viteビルド成功。`scripts/verify-combat-text.mjs` のStrictMode/Chromium検証で1920×1080・1536×864・1366×768の120オーバーキル、-100致死Damage、9 AoE Hits、Mage 3対象、3人Reviveと追加Heal、致死DoT 12×2、900ms後の消去、再マウント時の過去演出なし、入力・Targetクリック継続を確認しました。既存Clericの3解像度ブラウザ回帰検証も成功しています。
+
 ## Shop / Treasure
 
 ### Second Chance：画面ごとの無料リロール

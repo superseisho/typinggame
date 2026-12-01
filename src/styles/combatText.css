@@ -1,0 +1,20 @@
+.floating-combat-text-layer { position: absolute; inset: 42px 8px auto; height: 110px; z-index: 21; pointer-events: none; overflow: hidden; }
+.enemy-unit .floating-combat-text-layer { top: 64px; left: 8px; right: auto; width: 38%; }
+.enemy-unit .floating-combat-text--instant-kill { font-size: 12px; }
+.floating-combat-text { position: absolute; top: var(--text-y); left: calc(50% + var(--text-x)); white-space: nowrap; pointer-events: none; font: 800 28px/1.1 'Roboto Mono', monospace; color: #f3bb61; text-shadow: -1px -1px 0 #09090c, 1px -1px 0 #09090c, -1px 1px 0 #09090c, 1px 1px 0 #09090c, 0 2px 5px #000; animation: combat-text-float var(--text-duration, 900ms) ease-out both; }
+.floating-combat-text--damage.floating-combat-text--ally { color: #ff827c; }
+.floating-combat-text--heal { color: #81e4a4; font-size: 26px; }
+.floating-combat-text--revive { color: #bdffd3; font-size: 20px; }
+.floating-combat-text--dot { color: #f59b52; font-size: 22px; }
+.floating-combat-text--blocked { color: #b9dce5; font-size: 23px; }
+.floating-combat-text--instant-kill { color: #e39ae7; font-size: 15px; }
+@keyframes combat-text-float {
+  0% { opacity: 0; transform: translate(-50%, 30px) scale(.8); }
+  12% { opacity: 1; transform: translate(-50%, 25px) scale(1.12); }
+  30% { opacity: 1; transform: translate(-50%, 20px) scale(1); }
+  78% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, 0) scale(1); }
+}
+@media (max-width: 700px) { .floating-combat-text { font-size: 23px; } .floating-combat-text--dot { font-size: 20px; } .floating-combat-text--revive, .floating-combat-text--instant-kill { font-size: 14px; } }
+@media (prefers-reduced-motion: reduce) { .floating-combat-text { animation-name: combat-text-fade; } }
+@keyframes combat-text-fade { 0%, 100% { opacity: 0; transform: translateX(-50%); } 10%, 85% { opacity: 1; transform: translateX(-50%); } }

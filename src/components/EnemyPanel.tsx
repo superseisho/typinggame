@@ -3,6 +3,7 @@ import { ENEMY_SKILLS } from '../data/enemySkills';
 import { usePortraitMotion } from '../hooks/usePortraitMotion';
 import type { CombatState, EnemyCombatState, EnemyDefinition } from '../types/game';
 import { CombatFeedback } from './CombatFeedback';
+import { FloatingCombatText } from './FloatingCombatText';
 import { ProgressBar } from './ProgressBar';
 import { PortraitMotionLayer } from './PortraitMotionLayer';
 import { StatusChips } from './StatusChips';
@@ -88,6 +89,7 @@ export function EnemyPanel({ combat, floorLabel = 'COMBAT TRAINING', onSelectEne
                   if (document.activeElement instanceof HTMLButtonElement) document.activeElement.blur();
                 }} /> : null}
               <CombatFeedback events={combat.events} targetId={enemyState.instanceId} />
+              <FloatingCombatText key={`${combat.stats.startedAt}:${enemyState.instanceId}`} events={combat.events} targetId={enemyState.instanceId} targetType="enemy" />
               <EnemySkillFeedback events={combat.events} enemyId={enemyState.instanceId} />
               {knockedOut ? <span className="down-stamp">DEFEATED</span> : null}
               {specialLevel === 'max' ? <span className="special-warning">WARNING</span> : null}

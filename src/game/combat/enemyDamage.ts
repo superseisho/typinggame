@@ -94,6 +94,8 @@ export function resolveEnemyDamageWithHits(state: CombatState, attack: AllyDamag
       attack.kind, `${attack.label} · ${instantKill ? "Reaper's Blessing · 即死" : `${definition.name}へ ${damage} ダメージ。`}`, {
         actorId: attack.actorId, targetId: receiver.instanceId, originalTargetId: route.originalTargetId,
         amount: damage, actualDamage: receiver.currentHp - hp, targetHpAfter: hp, abilityId: attack.abilityId, soundId: attack.soundId,
+        finalDamage: damage, instantKill,
+        combatTextSource: attack.damageType === 'dot' ? 'damage-over-time' : !attack.directCharacterDamage ? 'buff' : attack.kind === 'ally-attack' ? 'normal-attack' : 'ability',
         hitIndex: attack.hitIndex, hitCount: attack.hitCount,
       });
   }

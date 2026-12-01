@@ -221,6 +221,11 @@ export type CombatEventKind =
   | 'defeat';
 
 export interface CombatEvent {
+  readonly combatText?: import('./combatText').CombatTextEvent;
+  readonly combatTextSource?: import('./combatText').CombatTextSource;
+  /** Damage after all mitigation, before the remaining-HP clamp. */
+  readonly finalDamage?: number;
+  readonly instantKill?: boolean;
   readonly comboStageAfter?: number;
   readonly hitIndex?: number;
   readonly hitCount?: number;

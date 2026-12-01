@@ -64,8 +64,8 @@ try{
     assert.equal(state.party[0].attackCharge,40);
     assert.equal(state.party[1].attackCharge,10); // 40 Momentum charge, one ready normal attack.
     assert.equal(await page.locator('[data-visual-state="down"]').count(),0);
-    assert.equal(await page.locator('.combat-feedback--heal').filter({hasText:'REVIVE'}).count(),3);
-    assert.equal(await page.locator('.combat-feedback--heal').count(),8);
+    assert.equal(await page.locator('.floating-combat-text--revive').count(),3);
+    assert.equal(await page.locator('.floating-combat-text--heal, .floating-combat-text--revive').count(),8);
     assert((await page.locator('.party-panel').textContent()).includes('DEF +30% 20.0s'));
     assert((await page.locator('.party-panel').textContent()).includes('ATK +30% 20.0s'));
     for(const selector of ['.typing-panel','.party-panel']){

@@ -14,6 +14,8 @@ import { selectLowestPartyHpIndex } from './targeting';
 import { applyTypingCurse, empowerEnemies } from './enemyCombatEffects';
 
 export interface AbilityEvent {
+  readonly finalDamage?: number;
+  readonly actualDamage?: number;
   readonly kind: CombatEventKind;
   readonly message: string;
   readonly actorId?: string;
@@ -125,6 +127,8 @@ function applyEffect(
         actorId: actor.instanceId,
         targetId: member.definitionId,
         amount: member.currentHp - currentHp,
+        actualDamage: member.currentHp - currentHp,
+        finalDamage: damage,
         targetHpAfter: currentHp,
         abilityId: ability.id,
         effectType: effect.effectType,
