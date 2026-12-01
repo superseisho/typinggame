@@ -21,6 +21,7 @@ export function recoverParty(combat: CombatState, ratio: number, targetId?: Char
     if (result.actualHeal <= 0) continue;
     next = appendEvent(result.state, revive ? 'system' : 'ally-heal', `${definition.name} ${revive ? '蘇生' : '回復'} +${result.actualHeal}`, {
       targetId: member.definitionId, amount: result.actualHeal, soundId: 'ally_heal', wasRevived: result.wasRevived,
+      targetHpAfter: result.state.party.find(p => p.definitionId === member.definitionId)!.currentHp, combatTextSource: 'other',
     });
   }
   return { ...next, log: next.events.slice(-GAME_CONFIG.combatLogLimit) };

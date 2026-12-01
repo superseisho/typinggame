@@ -30,6 +30,25 @@ function claim(run: DungeonRunState) {
 }
 
 describe('Event / Altar', () => {
+  it('emits recipient-specific floating costs for Blood Offering, including nonlethal clamping', () => {
+    const base=room('altar');
+    const initial={...base,combat:{...base.combat,party:base.combat.party.map((p,i)=>({...p,currentHp:i===0?5:i===1?0:p.currentHp}))}};
+    const next=choose(initial,'blood');
+    const texts=next.combat.events.flatMap(e=>e.combatText?[e.combatText]:[]);
+    expect(texts).toHaveLength(3);
+    expect(texts.find(e=>e.targetId==='warrior')).toMatchObject({type:'damage',targetType:'ally',amount:4,source:'other'});
+    expect(texts.some(e=>e.targetId==='mage')).toBe(false);
+    for(const text of texts) expect(text.amount).toBe(initial.combat.party.find(p=>p.definitionId===text.targetId)!.currentHp-next.combat.party.find(p=>p.definitionId===text.targetId)!.currentHp);
+    expect(next.runStatus).toBe('buff_reward');
+  });
+  it('emits actual Event healing only, excluding overheal, full HP and Down allies', () => {
+    const base=room('event','fountain');
+    const initial={...base,combat:{...base.combat,party:base.combat.party.map((p,i)=>({...p,currentHp:i===0?p.currentHp-5:i===1?0:p.currentHp}))}};
+    const next=choose(initial,'drink');
+    const texts=next.combat.events.flatMap(e=>e.combatText?[e.combatText]:[]);
+    expect(texts).toEqual([expect.objectContaining({targetId:'warrior',type:'heal',amount:5,source:'other'})]);
+    expect(next.combat.party[1].currentHp).toBe(0);
+  });
   it('has seven room weights totaling 100 and allows Event / Altar in normal choices', () => {
     expect(Object.values(ROOM_WEIGHTS).reduce((a, b) => a + b, 0)).toBe(100);
     const seen = new Set<string>();

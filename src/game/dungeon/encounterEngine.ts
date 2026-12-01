@@ -62,7 +62,8 @@ export function applyEncounterEffects(initial: DungeonRunState, effects: readonl
           const amount = member.currentHp - hp;
           if (amount <= 0) continue;
           combat = { ...combat, party: combat.party.map(p => p.definitionId === member.definitionId ? { ...p, currentHp: hp } : p) };
-          combat = appendEvent(combat, 'ally-damaged', `HP -${amount}`, { targetId: member.definitionId, amount });
+          combat = appendEvent(combat, 'ally-damaged', `HP -${amount}`, { targetId: member.definitionId, amount,
+            finalDamage: amount, actualDamage: amount, targetHpAfter: hp, combatTextSource: 'other' });
         }
       }
       for (const member of combat.party) {

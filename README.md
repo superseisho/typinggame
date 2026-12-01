@@ -268,7 +268,9 @@ Global / Legendary拡張は `globalLegendary.test.ts` で倍率・HP増加・100
 
 `useCombatExitPresentation.ts` は通常Dungeonの勝利・敗北後も最終画面を900ms保持し、最後の一撃を表示してから報酬/結果UIへ切り替えます。Engineの勝敗・報酬確定・入力停止は従来のタイミングです。`SHORT_ANIMATION=1` の `verify-combat-text.mjs` で0.01ms Animation下でも3解像度のDamage/Heal/Revive表示を確認し、`verify-combat-text-exit.mjs` で通常Dungeonの最終撃破から報酬への遷移を検証します。
 
-`styles/combatText.css` は敵Damageを黄橙・被Damageを赤・Heal/Reviveを緑・DoTを橙にし、黒い縁取りと上昇/フェードを適用します。敵はSprite側、味方はPortrait上に相対配置し、ACTION/NEXT・Typing・HP Barと操作を保護します。全レイヤーはpointer-events:none、Reduced Motionにも対応しています。非戦闘のShop/Restへ新しい表示UIは追加していません。
+`styles/combatText.css` は敵Damageを黄橙・被Damageを赤・Heal/Reviveを緑・DoTを橙にし、黒い縁取りと上昇演出を適用します。敵はSprite側、味方はPortrait上に相対配置し、ACTION/NEXT・Typing・HP Barと操作を保護します。全レイヤーはpointer-events:none、Reduced Motionにも対応しています。
+
+探索中の `ExplorationPartyPanel` にも同じ表示Componentを接続しています。Altar / EventのHP消費は非致死制限も反映した実消費量、回復は実回復量を対象ごとに表示します。共通 `recoverParty()` を使用するRest / Shop / Treasureの回復と蘇生も表示対象です。満タン時の0回復・Downへの通常回復は表示せず、初期履歴は再生しません。階層・Run変更時は表示キューを破棄します。全770テスト・ビルド成功。`verify-exploration-combat-text.mjs` で1366px / 390pxのBlood Offering全員HP減少、Fountain実回復+5、Down除外・再描画時の重複なし・表示消去を確認しています。
 
 検証: `combatText.test.ts` に15テスト追加、全768テスト・TypeScript/Viteビルド成功。`scripts/verify-combat-text.mjs` のStrictMode/Chromium検証で1920×1080・1536×864・1366×768の120オーバーキル、-100致死Damage、9 AoE Hits、Mage 3対象、3人Reviveと追加Heal、致死DoT 12×2、900ms後の消去、再マウント時の過去演出なし、入力・Targetクリック継続を確認しました。既存Clericの3解像度ブラウザ回帰検証も成功しています。
 

@@ -69,7 +69,7 @@ export function DungeonScreen() {
           {showBattleStage ? <BattleStage combat={run.combat} onSelectEnemyTarget={enemyId => dispatch({ type: 'select-enemy-target', enemyId })} floorLabel={combatActive ? (run.combatSource === 'treasure_trap' ? 'Treasure Trap' : roomName(run.currentRoom)) : `FLOOR ${run.currentFloor} · ${roomName(run.currentRoom)}`} /> : null}
         </>}
       </div>
-      {showExplorationParty ? <ExplorationPartyPanel combat={run.combat} /> : null}
+      {showExplorationParty ? <ExplorationPartyPanel key={`${run.id}:${run.currentFloor}`} combat={run.combat} /> : null}
     </>}
   </main>;
 }
